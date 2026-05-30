@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Berbernica — Jovan & Nemanja Savić</title>
+  <meta name="description" content="VIP Berbernica — Premium muško šišanje i nega brade. Zakažite termin online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0D1B3E;
+      --navy-light:  #152550;
+      --navy-mid:    #1a2d5a;
+      --gold:        #C9A84C;
+      --gold-light:  #E8C96A;
+      --gold-dark:   #9A7A2E;
+      --white:       #FFFFFF;
+      --white-dim:   rgba(255,255,255,0.75);
+      --white-faint: rgba(255,255,255,0.12);
+      --error:       #E05555;
+      --success:     #4CAF7A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cinzel', serif;
+      line-height: 1.2;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─── NAV ───────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    #nav.scrolled {
+      background: rgba(13,27,62,0.97);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+      color: var(--white-dim); text-decoration: none; text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy) !important;
+      padding: 8px 20px; border-radius: 4px;
+      font-weight: 700 !important; transition: background 0.25s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px; background: var(--gold); display: block;
+      transition: 0.3s;
+    }
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: rgba(13,27,62,0.98); padding: 16px 24px 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 0; font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.1em; color: var(--white-dim); text-decoration: none;
+      text-transform: uppercase; border-bottom: 1px solid var(--white-faint);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.highlight { color: var(--gold); }
+
+    /* ─── HERO ──────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 100px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent, transparent 3px,
+          rgba(201,168,76,0.025) 3px, rgba(201,168,76,0.025) 4px
+        ),
+        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 65%);
+    }
+    .hero-logo-wrap { position: relative; margin-bottom: 36px; }
+    .hero-logo {
+      width: 190px; height: 190px; border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      box-shadow: 0 0 60px rgba(201,168,76,0.15), 0 0 0 8px rgba(201,168,76,0.05);
+      object-fit: cover; background: var(--navy-light);
+    }
+    .hero-logo-fallback {
+      width: 190px; height: 190px; border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.35);
+      box-shadow: 0 0 60px rgba(201,168,76,0.15), 0 0 0 8px rgba(201,168,76,0.05);
+      background: var(--navy-light);
+      display: none; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold);
+      text-align: center; line-height: 1.6; font-weight: 700; padding: 20px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--gold-dark);
+      padding: 5px 16px; border-radius: 2px; margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 900; letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #8A6A1E 0%, #C9A84C 25%, #F0D580 50%, #C9A84C 75%, #8A6A1E 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-subtitle {
+      font-size: 1rem; font-weight: 400; color: var(--white-dim);
+      margin: 12px 0 36px; letter-spacing: 0.04em; max-width: 460px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      background-size: 200% auto;
+      color: var(--navy); font-family: 'Cinzel', serif;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 14px 36px; border: none; border-radius: 4px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: background-position 0.4s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    .btn-gold:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+    }
+    .btn-gold:disabled {
+      opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none;
+    }
+    .btn-outline {
+      background: transparent; color: var(--gold);
+      font-family: 'Raleway', sans-serif; font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 13px 28px; border: 1px solid var(--gold); border-radius: 4px;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.25s;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); box-shadow: 0 0 20px rgba(201,168,76,0.2); }
+    .btn-outline svg { width: 16px; height: 16px; }
+
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0.5; animation: bounce 2.5s ease-in-out infinite;
+    }
+    .hero-scroll span { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .hero-scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SECTIONS ──────────────────────────────────── */
+    .section { padding: 96px 24px; max-width: 1200px; margin: 0 auto; }
+    .section-full { padding: 96px 24px; background: var(--navy-light); }
+    .section-full > .section { padding: 0; }
+
+    .section-tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 700; color: var(--white); margin-bottom: 16px;
+    }
+    .section-divider {
+      width: 56px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 36px;
+    }
+    .section-divider.center { margin-left: auto; margin-right: auto; }
+
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SERVICES ──────────────────────────────────── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 8px; padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s;
+      cursor: default;
+    }
+    .service-card.clickable { cursor: pointer; }
+    .service-card.clickable:hover {
+      background: rgba(201,168,76,0.07); border-color: var(--gold); transform: translateY(-2px);
+    }
+    .service-card.selected {
+      background: rgba(201,168,76,0.1); border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+    .service-name { font-size: 0.91rem; font-weight: 600; color: var(--white); }
+    .service-note { font-size: 0.72rem; color: var(--gold-dark); font-weight: 400; margin-top: 2px; }
+    .service-price {
+      font-family: 'Cinzel', serif; font-size: 0.98rem;
+      font-weight: 700; color: var(--gold); white-space: nowrap;
+    }
+
+    /* ─── BARBERS ───────────────────────────────────── */
+    .barbers-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .barber-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 12px; overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .barber-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-4px); }
+    .barber-card.selected {
+      border-color: var(--gold); transform: translateY(-4px);
+      box-shadow: 0 0 0 1px var(--gold), 0 8px 30px rgba(201,168,76,0.12);
+    }
+    .barber-avatar {
+      width: 100%; height: 180px;
+      background: linear-gradient(135deg, var(--navy-mid) 0%, #0e2060 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-size: 4rem; font-weight: 900;
+      color: rgba(201,168,76,0.22); letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .barber-info { padding: 20px 22px; }
+    .barber-name { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 3px; }
+    .barber-role { font-size: 0.75rem; color: var(--gold); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+    .barber-desc { font-size: 0.86rem; color: var(--white-dim); line-height: 1.65; }
+
+    /* ─── HOURS ─────────────────────────────────────── */
+    .hours-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+    }
+    .hours-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 8px; padding: 22px 24px; text-align: center;
+    }
+    .hours-day { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
+    .hours-time { font-size: 0.88rem; color: var(--white-dim); line-height: 1.8; }
+    .hours-closed { color: #e87c7c; font-weight: 600; }
+
+    /* ─── BOOKING ───────────────────────────────────── */
+    #booking { padding: 96px 24px; max-width: 860px; margin: 0 auto; }
+
+    .booking-steps {
+      display: flex; margin-bottom: 44px; position: relative;
+    }
+    .booking-steps::before {
+      content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 1px;
+      background: rgba(201,168,76,0.15); z-index: 0;
+    }
+    .step-indicator { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; position: relative; z-index: 1; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.73rem; font-weight: 700; color: rgba(201,168,76,0.4);
+      background: var(--navy); transition: all 0.3s;
+    }
+    .step-indicator.active .step-num { border-color: var(--gold); color: var(--navy); background: var(--gold); }
+    .step-indicator.done .step-num { border-color: var(--gold-dark); color: var(--gold); background: rgba(201,168,76,0.1); }
+    .step-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); transition: color 0.3s; text-align: center; }
+    .step-indicator.active .step-label { color: var(--gold); }
+    .step-indicator.done .step-label { color: rgba(201,168,76,0.55); }
+
+    .step-panel { display: none; animation: fadeSlide 0.35s ease; }
+    .step-panel.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .step-heading { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); margin-bottom: 22px; }
+    .step-heading span { color: var(--gold); }
+
+    /* Calendar */
+    .calendar-wrap { background: rgba(255,255,255,0.025); border: 1px solid rgba(201,168,76,0.18); border-radius: 10px; overflow: hidden; }
+    .cal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; border-bottom: 1px solid rgba(201,168,76,0.13);
+      background: rgba(201,168,76,0.04);
+    }
+    .cal-month-name { font-family: 'Cinzel', serif; font-size: 0.98rem; font-weight: 700; color: var(--gold); letter-spacing: 0.07em; }
+    .cal-nav {
+      background: none; border: 1px solid rgba(201,168,76,0.28); color: var(--gold);
+      width: 30px; height: 30px; border-radius: 4px; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+    }
+    .cal-nav:hover { background: rgba(201,168,76,0.12); }
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      text-align: center; padding: 10px 8px 4px;
+    }
+    .cal-weekdays span { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(201,168,76,0.55); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 8px; }
+    .cal-day {
+      aspect-ratio: 1; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.84rem; font-weight: 600; color: var(--white-dim);
+      cursor: pointer; border: 1px solid transparent;
+      transition: all 0.18s; position: relative;
+    }
+    .cal-day:hover:not(.disabled):not(.empty):not(.past):not(.sunday) {
+      background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.38); color: var(--white);
+    }
+    .cal-day.today { border-color: rgba(201,168,76,0.28); color: var(--gold); }
+    .cal-day.selected { background: var(--gold); color: var(--navy) !important; border-color: var(--gold); font-weight: 800; }
+    .cal-day.disabled, .cal-day.past, .cal-day.sunday { color: rgba(255,255,255,0.14); cursor: not-allowed; }
+    .cal-day.empty { cursor: default; }
+    .cal-day.has-slots::after {
+      content: ''; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 4px; border-radius: 50%; background: var(--gold);
+    }
+    .cal-day.selected::after { background: rgba(13,27,62,0.7); }
+
+    /* Slots */
+    .slots-wrap { margin-top: 18px; }
+    .slots-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .slots-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slot-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2);
+      color: var(--white); font-family: 'Raleway', sans-serif;
+      font-size: 0.87rem; font-weight: 600; padding: 8px 16px;
+      border-radius: 4px; cursor: pointer; transition: all 0.18s;
+    }
+    .slot-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+    .slot-btn.selected { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 700; }
+    .slots-loading { font-size: 0.84rem; color: var(--white-dim); display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+    .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(201,168,76,0.18); border-top-color: var(--gold); animation: spin 0.8s linear infinite; display: inline-block; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .no-slots { font-size: 0.84rem; color: rgba(255,255,255,0.35); padding: 12px 0; font-style: italic; }
+
+    /* Form */
+    .form-field { margin-bottom: 18px; }
+    .form-field label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+    .form-field input {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.22); color: var(--white);
+      font-family: 'Raleway', sans-serif; font-size: 0.94rem;
+      padding: 12px 16px; border-radius: 6px; outline: none;
+      transition: border-color 0.22s, background 0.22s;
+    }
+    .form-field input:focus { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+    .form-field input::placeholder { color: rgba(255,255,255,0.22); }
+
+    /* Summary */
+    .booking-summary {
+      background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.22);
+      border-radius: 8px; padding: 18px 22px; margin-bottom: 22px;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.88rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { color: var(--white-dim); font-weight: 500; flex-shrink: 0; }
+    .summary-value { color: var(--white); font-weight: 600; text-align: right; }
+    .summary-value.gold { color: var(--gold); font-family: 'Cinzel', serif; }
+
+    .step-nav { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    .btn-back {
+      background: transparent; border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.55); font-family: 'Raleway', sans-serif;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 12px 22px; border-radius: 4px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-back:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+
+    /* ─── FOOTER ────────────────────────────────────── */
+    footer {
+      background: rgba(0,0,0,0.28); border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 48px 24px 32px; text-align: center;
+    }
+    .footer-logo { font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 900; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 6px; }
+    .footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; margin-bottom: 24px; }
+    .footer-divider { width: 40px; height: 1px; background: rgba(201,168,76,0.25); margin: 0 auto 22px; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 22px; }
+    .footer-links a { font-size: 0.73rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.7rem; color: rgba(255,255,255,0.18); }
+
+    /* ─── MODALS ────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(6,12,28,0.88); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--navy-light); border: 1px solid rgba(201,168,76,0.28);
+      border-radius: 12px; padding: 40px; max-width: 460px; width: 100%;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      transform: translateY(18px); transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+    .modal-icon { font-size: 2.8rem; margin-bottom: 14px; text-align: center; }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 700; color: var(--gold); text-align: center; margin-bottom: 6px; }
+    .modal-sub { font-size: 0.86rem; color: var(--white-dim); text-align: center; margin-bottom: 24px; line-height: 1.6; }
+    .modal-close { display: block; width: 100%; margin-top: 20px; }
+
+    /* ─── MSG BARS ──────────────────────────────────── */
+    .msg-bar { padding: 11px 16px; border-radius: 6px; font-size: 0.86rem; font-weight: 600; margin-bottom: 14px; text-align: center; }
+    .msg-bar.error   { background: rgba(224,85,85,0.14);  border: 1px solid rgba(224,85,85,0.38);  color: #e88080; }
+    .msg-bar.success { background: rgba(76,175,122,0.14); border: 1px solid rgba(76,175,122,0.38); color: #70d4a0; }
+    .msg-bar.info    { background: rgba(201,168,76,0.09); border: 1px solid rgba(201,168,76,0.28); color: var(--gold); }
+
+    /* ─── ADMIN ─────────────────────────────────────── */
+    #admin-view { display: none; min-height: 100vh; padding: 80px 24px 60px; background: var(--navy); }
+    .admin-wrap { max-width: 920px; margin: 0 auto; }
+    .admin-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 32px;
+      padding-bottom: 18px; border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .admin-title { font-family: 'Cinzel', serif; font-size: 1.55rem; font-weight: 700; color: var(--gold); }
+    .admin-subtitle { font-size: 0.78rem; color: var(--white-dim); margin-top: 3px; }
+    .admin-table-wrap { background: rgba(255,255,255,0.02); border: 1px solid rgba(201,168,76,0.14); border-radius: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(201,168,76,0.13); white-space: nowrap; }
+    td { font-size: 0.86rem; color: var(--white-dim); padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(201,168,76,0.03); }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; }
+    .badge-gold { background: rgba(201,168,76,0.13); color: var(--gold); border: 1px solid rgba(201,168,76,0.28); }
+
+    /* ─── GOLD LINE ─────────────────────────────────── */
+    .gold-line { height: 1px; background: linear-gradient(to right, transparent, rgba(201,168,76,0.25), transparent); }
+
+    /* ─── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-logo, .hero-logo-fallback { width: 148px; height: 148px; }
+      .section, #booking { padding: 64px 20px; }
+      .section-full { padding: 64px 20px; }
+      .modal-box { padding: 28px 20px; }
+      .step-label { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-gold, .btn-outline { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ░░░ NAV ░░░ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">VIP BERBERNICA</a>
+    <ul class="nav-links">
+      <li><a href="#services">Usluge</a></li>
+      <li><a href="#barbers">Berberi</a></li>
+      <li><a href="#hours">Radno vreme</a></li>
+      <li><a href="#booking" class="nav-cta">Zakaži termin</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Meni">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services"  onclick="closeMobileMenu()">Usluge</a>
+    <a href="#barbers"   onclick="closeMobileMenu()">Berberi</a>
+    <a href="#hours"     onclick="closeMobileMenu()">Radno vreme</a>
+    <a href="#booking" class="highlight" onclick="closeMobileMenu()">Zakaži termin</a>
+  </div>
+</nav>
+
+<!-- ░░░ MAIN SITE ░░░ -->
+<div id="site-view">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-logo-wrap">
+    <img src="./logo.png" alt="VIP Berbernica" class="hero-logo" id="hero-img"
+         onerror="this.style.display='none';document.getElementById('hero-fallback').style.display='flex';" />
+    <div class="hero-logo-fallback" id="hero-fallback">
+      VIP<br>BERBERNICA<br>
+      <span style="font-size:0.65rem;font-weight:400;color:rgba(201,168,76,0.55);letter-spacing:0.2em;">ESTD 2023</span>
+    </div>
+  </div>
+  <div class="hero-tag">Premium Barbershop &bull; ESTD 2023</div>
+  <h1 class="hero-title">VIP BERBERNICA</h1>
+  <p class="hero-subtitle">Jovan &amp; Nemanja Savić &mdash; Vaši majstori stila.<br>Preciznost, stil, povjerenje.</p>
+  <div class="hero-actions">
+    <a href="#booking" class="btn-gold">Zakaži termin</a>
+    <a href="https://instagram.com/jovanfrizer" target="_blank" rel="noopener" class="btn-outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      @jovanfrizer
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Skrolujte</span>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section-full">
+  <div class="section fade-in">
+    <p class="section-tag">Naše usluge</p>
+    <h2 class="section-title">Cenovnik</h2>
+    <div class="section-divider"></div>
+    <div class="services-grid" id="services-list"></div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- BARBERS -->
+<section id="barbers" class="section fade-in">
+  <p class="section-tag">Naš tim</p>
+  <h2 class="section-title">Vaši berberi</h2>
+  <div class="section-divider"></div>
+  <div class="barbers-grid">
+    <div class="barber-card" onclick="scrollToBookingBarber('Jovan')">
+      <div class="barber-avatar">J</div>
+      <div class="barber-info">
+        <div class="barber-name">Jovan Savić</div>
+        <div class="barber-role">Master Berber</div>
+        <p class="barber-desc">Specijalista za fade tehnike i klasično muško šišanje. Preciznost i stil su njegov zanat od prvog dana.</p>
+      </div>
+    </div>
+    <div class="barber-card" onclick="scrollToBookingBarber('Nemanja')">
+      <div class="barber-avatar">N</div>
+      <div class="barber-info">
+        <div class="barber-name">Nemanja Savić</div>
+        <div class="barber-role">Master Berber</div>
+        <p class="barber-desc">Ekspert za oblikovanje brade i moderan muški look. Svaki detalj je važan &mdash; od frizure do obrisa brade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- HOURS -->
+<section id="hours" class="section-full">
+  <div class="section fade-in">
+    <p class="section-tag">Radno vreme</p>
+    <h2 class="section-title">Kada smo tu za vas</h2>
+    <div class="section-divider"></div>
+    <div class="hours-grid">
+      <div class="hours-card">
+        <div class="hours-day">Ponedeljak &ndash; Petak</div>
+        <div class="hours-time">10:00 &ndash; 13:00<br>16:00 &ndash; 20:00</div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-day">Subota</div>
+        <div class="hours-time">12:00 &ndash; 17:00</div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-day">Nedelja</div>
+        <div class="hours-time hours-closed">Zatvoreno</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- BOOKING -->
+<section id="booking" class="fade-in">
+  <p class="section-tag" style="text-align:center">Online rezervacija</p>
+  <h2 class="section-title" style="text-align:center">Zakaži termin</h2>
+  <div class="section-divider center"></div>
+
+  <div id="demo-notice" class="msg-bar info" style="max-width:560px;margin:0 auto 24px;display:none;">
+    Demo režim: Google Calendar API ključevi nisu podešeni. Rezervacije se neće čuvati u kalendarу.
+  </div>
+
+  <!-- Step progress -->
+  <div class="booking-steps">
+    <div class="step-indicator active" id="si-1"><div class="step-num">1</div><div class="step-label">Usluga</div></div>
+    <div class="step-indicator"        id="si-2"><div class="step-num">2</div><div class="step-label">Berber</div></div>
+    <div class="step-indicator"        id="si-3"><div class="step-num">3</div><div class="step-label">Datum</div></div>
+    <div class="step-indicator"        id="si-4"><div class="step-num">4</div><div class="step-label">Podaci</div></div>
+    <div class="step-indicator"        id="si-5"><div class="step-num">5</div><div class="step-label">Potvrda</div></div>
+  </div>
+
+  <!-- Step 1: Service -->
+  <div class="step-panel active" id="step-1">
+    <h3 class="step-heading">Izaberite <span>uslugu</span></h3>
+    <div class="services-grid" id="booking-services"></div>
+    <div class="step-nav">
+      <button class="btn-gold" id="s1-next" onclick="goStep(2)" disabled>Dalje &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Barber -->
+  <div class="step-panel" id="step-2">
+    <h3 class="step-heading">Izaberite <span>berbera</span></h3>
+    <div class="barbers-grid" id="booking-barbers" style="max-width:580px;">
+      <div class="barber-card" onclick="selectBarber('Jovan',this)">
+        <div class="barber-avatar" style="height:110px;font-size:2.8rem;">J</div>
+        <div class="barber-info"><div class="barber-name">Jovan Savić</div><div class="barber-role">Master Berber</div></div>
+      </div>
+      <div class="barber-card" onclick="selectBarber('Nemanja',this)">
+        <div class="barber-avatar" style="height:110px;font-size:2.8rem;">N</div>
+        <div class="barber-info"><div class="barber-name">Nemanja Savić</div><div class="barber-role">Master Berber</div></div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goStep(1)">&larr; Nazad</button>
+      <button class="btn-gold" id="s2-next" onclick="goStep(3)" disabled>Dalje &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Date & time -->
+  <div class="step-panel" id="step-3">
+    <h3 class="step-heading">Izaberite <span>datum i vreme</span></h3>
+    <div class="calendar-wrap">
+      <div class="cal-header">
+        <button class="cal-nav" id="cal-prev">&#8249;</button>
+        <div class="cal-month-name" id="cal-month-name"></div>
+        <button class="cal-nav" id="cal-next">&#8250;</button>
+      </div>
+      <div class="cal-weekdays">
+        <span>Pon</span><span>Uto</span><span>Sre</span>
+        <span>&Ccaron;et</span><span>Pet</span><span>Sub</span><span>Ned</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div class="slots-wrap" id="slots-wrap" style="display:none">
+      <div class="slots-label" id="slots-label">Slobodni termini</div>
+      <div id="slots-container"></div>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goStep(2)">&larr; Nazad</button>
+      <button class="btn-gold" id="s3-next" onclick="goStep(4)" disabled>Dalje &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Contact -->
+  <div class="step-panel" id="step-4">
+    <h3 class="step-heading">Vaši <span>podaci</span></h3>
+    <div class="form-field">
+      <label for="inp-name">Ime i prezime</label>
+      <input type="text" id="inp-name" placeholder="Npr. Marko Petrović" oninput="validateStep4()"/>
+    </div>
+    <div class="form-field">
+      <label for="inp-phone">Broj telefona</label>
+      <input type="tel" id="inp-phone" placeholder="Npr. 064 123 4567" oninput="validateStep4()"/>
+    </div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goStep(3)">&larr; Nazad</button>
+      <button class="btn-gold" id="s4-next" onclick="goStep(5)" disabled>Dalje &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Step 5: Confirm -->
+  <div class="step-panel" id="step-5">
+    <h3 class="step-heading">Potvrdite <span>rezervaciju</span></h3>
+    <div class="booking-summary" id="booking-summary-view"></div>
+    <div id="booking-msg"></div>
+    <div class="step-nav">
+      <button class="btn-back" onclick="goStep(4)">&larr; Nazad</button>
+      <button class="btn-gold" id="confirm-btn" onclick="confirmBooking()">Potvrdi rezervaciju</button>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VIP BERBERNICA</div>
+  <div class="footer-tagline">Jovan &amp; Nemanja Savić &bull; ESTD 2023</div>
+  <div class="footer-divider"></div>
+  <div class="footer-links">
+    <a href="#services">Usluge</a>
+    <a href="#barbers">Berberi</a>
+    <a href="#hours">Radno vreme</a>
+    <a href="#booking">Zakaži termin</a>
+    <a href="https://instagram.com/jovanfrizer" target="_blank" rel="noopener">Instagram</a>
+    <a href="?view=admin">Admin</a>
+  </div>
+  <div class="footer-copy">&copy; 2024 VIP Berbernica. Sva prava zadržana.</div>
+</footer>
+
+</div><!-- #site-view -->
+
+<!-- ░░░ ADMIN VIEW ░░░ -->
+<div id="admin-view">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div>
+        <div class="admin-title">Admin Panel</div>
+        <div class="admin-subtitle">Nadolaze&cacute;e rezervacije &mdash; sledeće 30 dana</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-outline" onclick="refreshAdmin()" style="font-size:0.74rem;padding:8px 16px;">Osveži</button>
+        <button id="admin-auth-btn" class="btn-gold" onclick="triggerAdminAuth()" style="font-size:0.74rem;padding:8px 18px;display:none;">Poveži Google Nalog</button>
+        <button class="btn-back" onclick="window.location.href=window.location.pathname">&larr; Sajt</button>
+      </div>
+    </div>
+    <div id="admin-msg"></div>
+    <div class="admin-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th><th>Vreme</th><th>Berber</th>
+            <th>Usluga</th><th>Klijent</th><th>Telefon</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody">
+          <tr><td colspan="6" style="text-align:center;padding:36px;color:rgba(255,255,255,0.28);">
+            <div class="spinner" style="margin:0 auto 10px;"></div>
+            U&ccaron;itavanje...
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░ CONFIRMATION MODAL ░░░ -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal-box">
+    <div class="modal-icon">&#9988;</div>
+    <div class="modal-title">Rezervacija potvrđena!</div>
+    <div class="modal-sub">Vaš termin je uspešno zakazan. Vidimo se!</div>
+    <div id="confirm-details"></div>
+    <button class="btn-gold modal-close" onclick="closeModal('modal-confirm');resetBooking()">Zatvori</button>
+  </div>
+</div>
+
+<!-- ░░░ ADMIN PASSWORD MODAL ░░░ -->
+<div class="modal-overlay" id="modal-admin-pass">
+  <div class="modal-box">
+    <div class="modal-icon">&#128274;</div>
+    <div class="modal-title">Admin pristup</div>
+    <div class="modal-sub">Unesite administratorsku lozinku.</div>
+    <div class="form-field">
+      <input type="password" id="admin-pass-inp" placeholder="Lozinka"
+             onkeyup="if(event.key==='Enter')checkAdminPass()"/>
+    </div>
+    <div id="admin-pass-msg"></div>
+    <button class="btn-gold" style="width:100%;" onclick="checkAdminPass()">Pristupi</button>
+  </div>
+</div>
+
+<!--
+  ==========================================================
+  GOOGLE CALENDAR API — SETUP INSTRUCTIONS
+  ==========================================================
+
+  STEP 1: Go to https://console.cloud.google.com/
+  STEP 2: Create a new project (e.g. "VIP Berbernica")
+  STEP 3: Enable Google Calendar API
+    → APIs & Services → Library → search "Google Calendar API" → Enable
+  STEP 4: Create an API Key
+    → APIs & Services → Credentials → Create Credentials → API Key
+    → Restrict: API restrictions → Google Calendar API
+    → Restrict: Application restrictions → HTTP referrers → your GitHub Pages domain
+    → Paste it into API_KEY below
+  STEP 5: Create OAuth 2.0 Client ID
+    → APIs & Services → Credentials → Create Credentials → OAuth 2.0 Client ID
+    → Application type: Web application
+    → Authorized JavaScript origins: add your GitHub Pages URL
+    → Paste the Client ID into CLIENT_ID below
+  STEP 6: Set up Google Calendar
+    → Open calendar.google.com → Create calendar "VIP Berbernica"
+    → Settings → Integrate calendar → copy Calendar ID → paste into CALENDAR_ID
+    → Access permissions → check "Make available to public" → "See all event details"
+  STEP 7: Push to GitHub and enable GitHub Pages.
+
+  NOTE: The admin password check is client-side only (for convenience, not security).
+  Anyone with access to the page source can see the password.
+  ==========================================================
+-->
+<script src="https://apis.google.com/js/api.js" async defer onload="onGapiLoad()"></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="onGisLoad()"></script>
+
+<script>
+// ── CONFIGURATION ────────────────────────────────────────
+// Replace these placeholder values with your real credentials.
+// See the setup instructions in the HTML comment above.
+const CLIENT_ID   = 'YOUR_CLIENT_ID';    // OAuth 2.0 Client ID
+const API_KEY     = 'YOUR_API_KEY';      // Restricted API Key
+const CALENDAR_ID = 'YOUR_CALENDAR_ID';  // Google Calendar ID
+
+// Admin password (client-side only — not cryptographically secure)
+const ADMIN_PASSWORD = 'vip2024';
+
+// ── SERVICES ─────────────────────────────────────────────
+const SERVICES = [
+  { id:1, name:'Klasično šišanje',                   price:600  },
+  { id:2, name:'Fade šišanje',                       price:900  },
+  { id:3, name:'Šišanje na 0',                       price:500  },
+  { id:4, name:'Brijanje glave',                     price:200, note:'(dodaje se na šišanje)' },
+  { id:5, name:'Brijanje brade',                     price:400  },
+  { id:6, name:'Korekcija brade',                    price:500  },
+  { id:7, name:'Klasično šišanje + korekcija brade', price:1100 },
+  { id:8, name:'Fade šišanje + korekcija brade',     price:1400 },
+];
+
+const MONTHS_SR = ['Januar','Februar','Mart','April','Maj','Jun','Jul','Avgust','Septembar','Oktobar','Novembar','Decembar'];
+const DAYS_SR   = ['Ned','Pon','Uto','Sre','Čet','Pet','Sub'];
+
+// ── BOOKING STATE ─────────────────────────────────────────
+const bk = { service:null, barber:null, date:null, slot:null, name:'', phone:'' };
+
+// ── GAPI / GIS STATE ─────────────────────────────────────
+let gapiInited = false;
+let gisInited  = false;
+let tokenClient  = null;
+let accessToken  = null;
+let pendingAction = null;
+
+// ── CALENDAR NAV STATE ────────────────────────────────────
+let calY = new Date().getFullYear();
+let calM = new Date().getMonth();
+
+// ────────────────────────────────────────────────────────
+//  GOOGLE API INIT
+// ────────────────────────────────────────────────────────
+
+function onGapiLoad() {
+  gapi.load('client', async () => {
+    try {
+      await gapi.client.init({
+        apiKey: API_KEY === 'YOUR_API_KEY' ? '' : API_KEY,
+        discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest'],
+      });
+      gapiInited = true;
+      const stored = getStoredToken();
+      if (stored) { gapi.client.setToken({ access_token: stored }); accessToken = stored; }
+    } catch(e) { console.warn('gapi init:', e); }
+  });
+}
+
+function onGisLoad() {
+  if (CLIENT_ID === 'YOUR_CLIENT_ID') return;
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: 'https://www.googleapis.com/auth/calendar.events',
+    callback: (resp) => {
+      if (resp.error) { console.error('OAuth error:', resp); return; }
+      accessToken = resp.access_token;
+      gapi.client.setToken({ access_token: accessToken });
+      saveToken(accessToken, resp.expires_in);
+      if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
+    },
+  });
+  gisInited = true;
+}
+
+function ensureAuthorized(cb) {
+  if (CLIENT_ID === 'YOUR_CLIENT_ID' || API_KEY === 'YOUR_API_KEY') {
+    // Demo mode — skip auth
+    cb(); return;
+  }
+  if (accessToken && getStoredToken()) { cb(); return; }
+  pendingAction = cb;
+  if (!gisInited || !tokenClient) {
+    setTimeout(() => ensureAuthorized(cb), 1200); return;
+  }
+  tokenClient.requestAccessToken({ prompt: '' });
+}
+
+function getStoredToken() {
+  try {
+    const raw = localStorage.getItem('vip_gcal_token');
+    if (!raw) return null;
+    const { token, expiry } = JSON.parse(raw);
+    if (Date.now() > expiry) { localStorage.removeItem('vip_gcal_token'); return null; }
+    return token;
+  } catch { return null; }
+}
+
+function saveToken(token, expiresIn) {
+  try {
+    localStorage.setItem('vip_gcal_token', JSON.stringify({
+      token, expiry: Date.now() + (Number(expiresIn) - 120) * 1000,
+    }));
+  } catch {}
+}
+
+// ────────────────────────────────────────────────────────
+//  RENDER SERVICES
+// ────────────────────────────────────────────────────────
+
+function renderServices() {
+  const makeCard = (s, clickable) => `
+    <div class="service-card${clickable ? ' clickable' : ''}"${clickable ? ` onclick="selectService(${s.id},this)"` : ''}>
+      <div>
+        <div class="service-name">${s.name}</div>
+        ${s.note ? `<div class="service-note">${s.note}</div>` : ''}
+      </div>
+      <div class="service-price">${s.price} RSD</div>
+    </div>`;
+
+  document.getElementById('services-list').innerHTML    = SERVICES.map(s => makeCard(s, false)).join('');
+  document.getElementById('booking-services').innerHTML = SERVICES.map(s => makeCard(s, true)).join('');
+}
+
+// ────────────────────────────────────────────────────────
+//  BOOKING STEPS
+// ────────────────────────────────────────────────────────
+
+function selectService(id, el) {
+  bk.service = SERVICES.find(s => s.id === id);
+  document.querySelectorAll('#booking-services .service-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  enableBtn('s1-next', true);
+}
+
+function selectBarber(name, el) {
+  bk.barber = name;
+  document.querySelectorAll('#booking-barbers .barber-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  enableBtn('s2-next', true);
+}
+
+function goStep(n) {
+  if (n === 2 && !bk.service) return;
+  if (n === 3 && !bk.barber)  return;
+  if (n === 4 && (!bk.date || !bk.slot)) return;
+  if (n === 5 && (!bk.name || !bk.phone)) return;
+
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById(`step-${i}`).classList.toggle('active', i === n);
+    const si = document.getElementById(`si-${i}`);
+    si.classList.toggle('active', i === n);
+    si.classList.toggle('done',   i < n);
+    si.classList.toggle('pending', i > n);
+  }
+  if (n === 3) renderCalendar(calY, calM);
+  if (n === 5) renderSummary();
+}
+
+function validateStep4() {
+  bk.name  = document.getElementById('inp-name').value.trim();
+  bk.phone = document.getElementById('inp-phone').value.trim();
+  enableBtn('s4-next', bk.name.length >= 2 && bk.phone.length >= 6);
+}
+
+function enableBtn(id, on) {
+  const b = document.getElementById(id);
+  if (!b) return;
+  b.disabled = !on;
+}
+
+function renderSummary() {
+  const d = bk.date;
+  const ds = d ? `${d.getDate()}. ${MONTHS_SR[d.getMonth()]} ${d.getFullYear()}.` : '';
+  document.getElementById('booking-summary-view').innerHTML = `
+    <div class="summary-row"><span class="summary-label">Usluga</span><span class="summary-value">${bk.service.name}</span></div>
+    <div class="summary-row"><span class="summary-label">Cena</span><span class="summary-value gold">${bk.service.price} RSD</span></div>
+    <div class="summary-row"><span class="summary-label">Berber</span><span class="summary-value">${bk.barber} Savić</span></div>
+    <div class="summary-row"><span class="summary-label">Datum</span><span class="summary-value">${ds}</span></div>
+    <div class="summary-row"><span class="summary-label">Vreme</span><span class="summary-value">${bk.slot}</span></div>
+    <div class="summary-row"><span class="summary-label">Ime</span><span class="summary-value">${bk.name}</span></div>
+    <div class="summary-row"><span class="summary-label">Telefon</span><span class="summary-value">${bk.phone}</span></div>
+  `;
+  document.getElementById('booking-msg').innerHTML = '';
+}
+
+// ────────────────────────────────────────────────────────
+//  SLOT GENERATION
+// ────────────────────────────────────────────────────────
+
+function generateSlots(date) {
+  const dow = date.getDay(); // 0=Sun
+  if (dow === 0) return [];
+  const ranges = (dow === 6) ? [[12,17]] : [[10,13],[16,20]];
+  const out = [];
+  for (const [s, e] of ranges) {
+    for (let m = s * 60; m < e * 60; m += 30) {
+      out.push(`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);
+    }
+  }
+  return out;
+}
+
+// ────────────────────────────────────────────────────────
+//  CALENDAR UI
+// ────────────────────────────────────────────────────────
+
+function renderCalendar(year, month) {
+  calY = year; calM = month;
+  document.getElementById('cal-month-name').textContent = `${MONTHS_SR[month]} ${year}`;
+
+  const grid  = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const today    = new Date(); today.setHours(0,0,0,0);
+  const firstDay = new Date(year, month, 1);
+  const lastDate = new Date(year, month + 1, 0).getDate();
+  const offset   = (firstDay.getDay() + 6) % 7; // Mon=0
+
+  for (let i = 0; i < offset; i++) {
+    const e = document.createElement('div'); e.className = 'cal-day empty'; grid.appendChild(e);
+  }
+  for (let d = 1; d <= lastDate; d++) {
+    const date = new Date(year, month, d); date.setHours(0,0,0,0);
+    const dow  = date.getDay();
+    const past = date < today;
+    const cell = document.createElement('div');
+    cell.textContent = d;
+    let cls = 'cal-day';
+    if (past)        cls += ' past';
+    else if (dow===0) cls += ' sunday';
+    else             cls += ' has-slots';
+    if (date.getTime() === today.getTime()) cls += ' today';
+    if (bk.date && date.getTime() === bk.date.getTime()) cls += ' selected';
+    cell.className = cls;
+    if (!past && dow !== 0) {
+      cell.addEventListener('click', () => pickDay(new Date(year, month, d)));
+    }
+    grid.appendChild(cell);
+  }
+
+  document.getElementById('cal-prev').onclick = () => {
+    const now = new Date();
+    let m = calM - 1, y = calY;
+    if (m < 0) { m = 11; y--; }
+    if (y < now.getFullYear() || (y === now.getFullYear() && m < now.getMonth())) return;
+    renderCalendar(y, m);
+  };
+  document.getElementById('cal-next').onclick = () => {
+    let m = calM + 1, y = calY;
+    if (m > 11) { m = 0; y++; }
+    renderCalendar(y, m);
+  };
+}
+
+async function pickDay(date) {
+  bk.date = date; bk.slot = null;
+  enableBtn('s3-next', false);
+  renderCalendar(calY, calM);
+
+  const wrap = document.getElementById('slots-wrap');
+  const cont = document.getElementById('slots-container');
+  const lbl  = document.getElementById('slots-label');
+  const ds   = `${date.getDate()}. ${MONTHS_SR[date.getMonth()]}`;
+
+  if (date.getDay() === 0) {
+    wrap.style.display = 'block';
+    cont.innerHTML = '<div class="no-slots">Nedelja &mdash; ne radimo.</div>';
+    return;
+  }
+
+  lbl.textContent = `Slobodni termini — ${ds}`;
+  wrap.style.display = 'block';
+  cont.innerHTML = '<div class="slots-loading"><div class="spinner"></div>Proveravam slobodne termine...</div>';
+
+  const all = generateSlots(date);
+  let avail = all;
+
+  if (API_KEY !== 'YOUR_API_KEY' && gapiInited) {
+    try { avail = await fetchAvailableSlots(date, all, bk.barber); }
+    catch(e) { console.warn('Slot fetch error:', e); }
+  }
+
+  if (avail.length === 0) {
+    cont.innerHTML = '<div class="no-slots">Nema slobodnih termina za ovaj dan. Odaberite drugi datum.</div>';
+    return;
+  }
+
+  cont.innerHTML = `<div class="slots-grid">${
+    avail.map(s => `<button class="slot-btn" onclick="pickSlot('${s}',this)">${s}</button>`).join('')
+  }</div>`;
+}
+
+function pickSlot(slot, el) {
+  bk.slot = slot;
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  enableBtn('s3-next', true);
+}
+
+// ────────────────────────────────────────────────────────
+//  AVAILABILITY CHECK
+// ────────────────────────────────────────────────────────
+
+async function fetchAvailableSlots(date, allSlots, barber) {
+  const start = new Date(date); start.setHours(0,0,0,0);
+  const end   = new Date(date); end.setHours(23,59,59,999);
+
+  const resp = await gapi.client.calendar.events.list({
+    calendarId: CALENDAR_ID,
+    timeMin:  start.toISOString(),
+    timeMax:  end.toISOString(),
+    singleEvents: true,
+    orderBy:  'startTime',
+  });
+
+  const events = (resp.result.items || []).filter(ev => {
+    const txt = ((ev.summary||'') + ' ' + (ev.description||'')).toLowerCase();
+    return txt.includes(barber.toLowerCase());
+  });
+
+  return allSlots.filter(slot => {
+    const [h, m] = slot.split(':').map(Number);
+    const sStart = new Date(date); sStart.setHours(h, m, 0, 0);
+    const sEnd   = new Date(sStart.getTime() + 30 * 60 * 1000);
+    return !events.some(ev => {
+      if (!ev.start?.dateTime) return false;
+      const eS = new Date(ev.start.dateTime);
+      const eE = ev.end?.dateTime ? new Date(ev.end.dateTime) : new Date(eS.getTime() + 30*60*1000);
+      return sStart < eE && sEnd > eS;
+    });
+  });
+}
+
+// ────────────────────────────────────────────────────────
+//  CONFIRM BOOKING
+// ────────────────────────────────────────────────────────
+
+async function confirmBooking() {
+  const btn = document.getElementById('confirm-btn');
+  btn.disabled = true; btn.textContent = 'Zakazujem...';
+  document.getElementById('booking-msg').innerHTML = '';
+
+  const isDemo = CLIENT_ID === 'YOUR_CLIENT_ID' || API_KEY === 'YOUR_API_KEY';
+
+  if (isDemo) {
+    showConfirmModal();
+    btn.disabled = false; btn.textContent = 'Potvrdi rezervaciju';
+    return;
+  }
+
+  ensureAuthorized(async () => {
+    try {
+      await createEvent();
+      showConfirmModal();
+    } catch(e) {
+      console.error('Create event error:', e);
+      setMsg('booking-msg', 'Greška pri zakazivanju. Pokušajte ponovo ili nas kontaktirajte direktno.', 'error');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Potvrdi rezervaciju';
+    }
+  });
+}
+
+async function createEvent() {
+  const [h, m] = bk.slot.split(':').map(Number);
+  const start = new Date(bk.date); start.setHours(h, m, 0, 0);
+  const end   = new Date(start.getTime() + 30 * 60 * 1000);
+
+  await gapi.client.calendar.events.insert({
+    calendarId: CALENDAR_ID,
+    resource: {
+      summary: `💈 ${bk.service.name} — ${bk.name} (${bk.phone})`,
+      description: [
+        `Berber: ${bk.barber} Savić`,
+        `Usluga: ${bk.service.name}`,
+        `Cena: ${bk.service.price} RSD`,
+        `Klijent: ${bk.name}`,
+        `Telefon: ${bk.phone}`,
+        `Zakazano: VIP Berbernica online rezervacija`,
+      ].join('\n'),
+      start: { dateTime: start.toISOString() },
+      end:   { dateTime: end.toISOString() },
+      colorId: '5',
+    },
+  });
+}
+
+function showConfirmModal() {
+  const d  = bk.date;
+  const ds = `${d.getDate()}. ${MONTHS_SR[d.getMonth()]} ${d.getFullYear()}.`;
+  document.getElementById('confirm-details').innerHTML = `
+    <div class="booking-summary" style="margin-bottom:0">
+      <div class="summary-row"><span class="summary-label">Usluga</span><span class="summary-value">${bk.service.name}</span></div>
+      <div class="summary-row"><span class="summary-label">Berber</span><span class="summary-value">${bk.barber} Savić</span></div>
+      <div class="summary-row"><span class="summary-label">Datum</span><span class="summary-value">${ds}</span></div>
+      <div class="summary-row"><span class="summary-label">Vreme</span><span class="summary-value gold">${bk.slot}</span></div>
+      <div class="summary-row"><span class="summary-label">Cena</span><span class="summary-value gold">${bk.service.price} RSD</span></div>
+    </div>`;
+  openModal('modal-confirm');
+}
+
+function resetBooking() {
+  bk.service = null; bk.barber = null; bk.date = null;
+  bk.slot = null;    bk.name  = '';   bk.phone = '';
+  document.getElementById('inp-name').value  = '';
+  document.getElementById('inp-phone').value = '';
+  document.getElementById('slots-wrap').style.display = 'none';
+  document.querySelectorAll('.service-card.selected, .barber-card.selected').forEach(c => c.classList.remove('selected'));
+  ['s1-next','s2-next','s3-next','s4-next'].forEach(id => enableBtn(id, false));
+  goStep(1);
+}
+
+// ────────────────────────────────────────────────────────
+//  ADMIN
+// ────────────────────────────────────────────────────────
+
+function loadAdminView() {
+  document.getElementById('site-view').style.display  = 'none';
+  document.getElementById('admin-view').style.display = 'block';
+  document.getElementById('nav').style.display        = 'none';
+
+  if (API_KEY === 'YOUR_API_KEY') {
+    setMsg('admin-msg', 'API ključevi nisu podešeni. Pogledajte uputstvo u kodu.', 'error');
+    setAdminTableEmpty('—');
+    return;
+  }
+
+  if (!accessToken && !getStoredToken()) {
+    document.getElementById('admin-auth-btn').style.display = 'inline-block';
+    setMsg('admin-msg', 'Kliknite "Poveži Google Nalog" da vidite rezervacije.', 'info');
+    setAdminTableEmpty('Nije autorizovano');
+    return;
+  }
+
+  refreshAdmin();
+}
+
+function triggerAdminAuth() {
+  if (!gisInited || !tokenClient) {
+    setMsg('admin-msg', 'Google servisi se učitavaju... Pokušajte za par sekundi.', 'info'); return;
+  }
+  pendingAction = () => {
+    document.getElementById('admin-auth-btn').style.display = 'none';
+    setMsg('admin-msg', '', '');
+    refreshAdmin();
+  };
+  tokenClient.requestAccessToken({ prompt: 'select_account' });
+}
+
+async function refreshAdmin() {
+  setMsg('admin-msg', '', '');
+  document.getElementById('admin-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:rgba(255,255,255,0.25);"><div class="spinner" style="margin:0 auto 10px;"></div>Učitavanje...</td></tr>';
+
+  try {
+    const now  = new Date();
+    const max  = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+    const resp = await gapi.client.calendar.events.list({
+      calendarId: CALENDAR_ID,
+      timeMin:      now.toISOString(),
+      timeMax:      max.toISOString(),
+      singleEvents: true,
+      orderBy:      'startTime',
+      maxResults:   250,
+    });
+
+    const events = (resp.result.items || []).filter(e => (e.summary||'').includes('💈'));
+    renderAdminTable(events);
+  } catch(e) {
+    console.error(e);
+    if (e.status === 401) {
+      accessToken = null; localStorage.removeItem('vip_gcal_token');
+      document.getElementById('admin-auth-btn').style.display = 'inline-block';
+      setMsg('admin-msg', 'Sesija istekla. Ponovo se povežite.', 'error');
+    } else {
+      setMsg('admin-msg', 'Greška. Proverite CALENDAR_ID i API ključ.', 'error');
+    }
+    setAdminTableEmpty('Greška');
+  }
+}
+
+function renderAdminTable(events) {
+  if (events.length === 0) {
+    setAdminTableEmpty('Nema nadolazećih rezervacija.');
+    return;
+  }
+  document.getElementById('admin-tbody').innerHTML = events.map(ev => {
+    const dt   = ev.start?.dateTime ? new Date(ev.start.dateTime) : null;
+    const date = dt ? dt.toLocaleDateString('sr-Latn-RS',{day:'2-digit',month:'2-digit',year:'numeric'}) : '—';
+    const time = dt ? dt.toLocaleTimeString('sr-Latn-RS',{hour:'2-digit',minute:'2-digit'}) : '—';
+    const raw  = (ev.summary||'').replace('💈 ','');
+    const m    = raw.match(/^(.*?)\s*—\s*(.*?)\s*\(([^)]*)\).*$/);
+    const svc  = m ? m[1] : raw;
+    const name = m ? m[2] : '—';
+    const tel  = m ? m[3] : '—';
+    const desc = ev.description||'';
+    const bm   = desc.match(/Berber:\s*([^\n]+)/);
+    const barber = bm ? bm[1].trim() : '—';
+    return `<tr>
+      <td>${date}</td>
+      <td><span class="badge badge-gold">${time}</span></td>
+      <td>${barber}</td>
+      <td>${svc}</td>
+      <td>${name}</td>
+      <td>${tel}</td>
+    </tr>`;
+  }).join('');
+}
+
+function setAdminTableEmpty(msg) {
+  document.getElementById('admin-tbody').innerHTML =
+    `<tr><td colspan="6" style="text-align:center;padding:40px;color:rgba(255,255,255,0.28);">${msg}</td></tr>`;
+}
+
+// ────────────────────────────────────────────────────────
+//  ADMIN PASSWORD
+// ────────────────────────────────────────────────────────
+
+function checkAdminPass() {
+  const inp = document.getElementById('admin-pass-inp');
+  const msg = document.getElementById('admin-pass-msg');
+  if (inp.value === ADMIN_PASSWORD) {
+    closeModal('modal-admin-pass');
+    loadAdminView();
+  } else {
+    msg.innerHTML = '<div class="msg-bar error">Pogrešna lozinka.</div>';
+    inp.value = '';
+    inp.focus();
+  }
+}
+
+// ────────────────────────────────────────────────────────
+//  MODAL HELPERS
+// ────────────────────────────────────────────────────────
+
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function setMsg(containerId, text, type) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = text ? `<div class="msg-bar ${type}">${text}</div>` : '';
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => {
+    if (e.target === ov && ov.id !== 'modal-admin-pass') closeModal(ov.id);
+  });
+});
+
+// ────────────────────────────────────────────────────────
+//  NAVIGATION
+// ────────────────────────────────────────────────────────
+
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ────────────────────────────────────────────────────────
+//  SCROLL FADE-IN
+// ────────────────────────────────────────────────────────
+
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+// ────────────────────────────────────────────────────────
+//  SCROLL TO BOOKING + PRE-SELECT BARBER
+// ────────────────────────────────────────────────────────
+
+function scrollToBookingBarber(barber) {
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    if (bk.service) {
+      goStep(2);
+      document.querySelectorAll('#booking-barbers .barber-card').forEach(c => {
+        if (c.querySelector('.barber-name').textContent.includes(barber)) selectBarber(barber, c);
+      });
+    }
+  }, 700);
+}
+
+// ────────────────────────────────────────────────────────
+//  INIT
+// ────────────────────────────────────────────────────────
+
+(function init() {
+  renderServices();
+
+  // Demo mode notice
+  if (CLIENT_ID === 'YOUR_CLIENT_ID' || API_KEY === 'YOUR_API_KEY' || CALENDAR_ID === 'YOUR_CALENDAR_ID') {
+    document.getElementById('demo-notice').style.display = 'block';
+  }
+
+  // Router
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'admin') {
+    openModal('modal-admin-pass');
+    setTimeout(() => document.getElementById('admin-pass-inp').focus(), 350);
+  }
+})();
+</script>
+</body>
+</html>
